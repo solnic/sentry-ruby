@@ -392,12 +392,6 @@ module Sentry
     APP_DIRS_PATTERN = /(bin|exe|app|config|lib|test|spec)/
 
     class << self
-      # Post initialization callbacks are called at the end of initialization process
-      # allowing extending the configuration of sentry-ruby by multiple extensions
-      def post_initialization_callbacks
-        @post_initialization_callbacks ||= []
-      end
-
       # allow extensions to add their hooks to the Configuration class
       def add_post_initialization_callback(&block)
         callbacks[:initialize][:after] << block
