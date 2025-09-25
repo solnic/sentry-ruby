@@ -393,6 +393,7 @@ module Sentry
 
     class << self
       # allow extensions to add their hooks to the Configuration class
+      # @deprecated Use `#after` or `#before`
       def add_post_initialization_callback(&block)
         callbacks[:initialize][:after] << block
       end
