@@ -1,0 +1,16 @@
+repository: https://github.com/example/test-sdk.git
+
+sdk:
+  name: "test-sdk"
+  language: "typescript"
+
+setup:
+  - name: "Simple CPU Benchmark"
+    path: benchmarks/cpu-intensive.ts
+    
+    steps:
+      - name: "Install dependencies"
+        run: npm install
+    
+    command: node ${path}
+

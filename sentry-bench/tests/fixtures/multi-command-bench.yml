@@ -1,0 +1,21 @@
+repository: https://github.com/example/test-sdk.git
+
+sdk:
+  name: "test-sdk"
+  language: "typescript"
+
+setup:
+  - name: "Multi-Command Benchmark"
+    path: benchmarks/multi-test.ts
+    
+    steps:
+      - name: "Install dependencies"
+        run: npm install
+    
+    commands:
+      - name: "CPU Profile"
+        run: node --cpu-prof --cpu-prof-dir=${PROFILE_OUTPUT_PATH} ${path}
+      
+      - name: "Memory Profile"
+        run: node --heap-prof --heap-prof-dir=${PROFILE_OUTPUT_PATH} ${path}
+

@@ -1,0 +1,128 @@
+repository: https://github.com/getsentry/sentry-ruby.git
+
+sdk:
+  name: "sentry-ruby"
+  language: "ruby"
+
+setup:
+  # Issue #2595: ActiveRecord Performance Regression Benchmark
+  # Isolated benchmark comparing ActiveRecord overhead between:
+  #   - No Sentry (baseline)
+  #   - Sentry 5.16.1 behavior (metrics disabled)
+  #   - Sentry 5.17.0+ behavior (metrics enabled)
+
+  - name: "ActiveRecord ISSUE #2595"
+    path: benchmarks/activerecord_issue_2595.rb
+
+    matrix:
+      server:
+        - vernier run --output-dir ${PROFILE_OUTPUT_PATH} --hooks rails bundle exec ruby benchmarks/rails_app.rb
+        - ${SENTRY_BENCH_ROOT}/../scripts/gc_stats_wrapper.rb --output ${PROFILE_OUTPUT_PATH}/gc_stats_app.json -- bundle exec ruby benchmarks/rails_app.rb
+
+    steps:
+      - name: "Start Rails app"
+        run: |
+          export SENTRY_ENABLED=true
+          export SENTRY_METRICS_ENABLED=true
+          export PORT=4000
+          ${server}
+        background: true
+        healthCheck:
+          - "http://localhost:4000/health"
+
+    command: bundle exec ruby ${path}
+
+  # CPU Profiling with Vernier (generates Firefox CPU profiles)
+  # - path: spec/features/tracing_spec.rb
+  #   filter: ["Sentry::", "Rails::", "ActiveRecord::"]
+  #   steps:
+  #     - name: "Install SDK Dependencies"
+  #       run: bundle install
+
+  #     - name: "Install Rails Mini App Dependencies"
+  #       run: |
+  #         cd spec/apps/rails-mini
+  #         bundle install
+
+  #     - name: "Install svelte-mini App Dependencies"
+  #       run: |
+  #         cd spec/apps/svelte-mini
+  #         npm install
+
+  #     - name: "Start Rails app with Vernier (CPU mode)"
+  #       run: cd spec/apps/rails-mini && vernier run --output-dir ${PROFILE_OUTPUT_PATH} --hooks rails -- bundle exec ruby app.rb
+  #       background: true
+  #       healthCheck:
+  #         - "http://localhost:4000/health"
+
+  #     - name: "Start Svelte app"
+  #       run: cd spec/apps/svelte-mini && npm run dev
+  #       background: true
+  #       healthCheck:
+  #         - "http://localhost:4001/health"
+
+  #   command: "bundle exec rake"
+
+  # # Memory Profiling with GC Stats (graceful shutdown with SIGTERM)
+  # - path: spec/features/tracing_spec.rb
+  #   filter: ["Sentry::", "Rails::", "ActiveRecord::"]
+  #   steps:
+  #     - name: "Install SDK Dependencies"
+  #       run: bundle install
+
+  #     - name: "Install Rails Mini App Dependencies"
+  #       run: |
+  #         cd spec/apps/rails-mini
+  #         bundle install
+
+  #     - name: "Install svelte-mini App Dependencies"
+  #       run: |
+  #         cd spec/apps/svelte-mini
+  #         npm install
+
+  #     - name: "Start Rails app with GC Stats wrapper"
+  #       run: |
+  #         cd spec/apps/rails-mini
+  #         ruby ${SENTRY_BENCH_ROOT}/scripts/gc_stats_wrapper.rb --output ${PROFILE_OUTPUT_PATH}/gc_stats_app.json -- bundle exec ruby app.rb
+  #       background: true
+  #       healthCheck:
+  #         - "http://localhost:4000/health"
+
+  #     - name: "Start Svelte app"
+  #       run: cd spec/apps/svelte-mini && npm run dev
+  #       background: true
+  #       healthCheck:
+  #         - "http://localhost:4001/health"
+
+  #   command: "bundle exec rake"
+
+  # # Retained Memory Profiling with Vernier (detailed allocation tracking)
+  # - path: spec/features/tracing_spec.rb
+  #   filter: ["Sentry::", "Rails::", "ActiveRecord::"]
+  #   steps:
+  #     - name: "Install SDK Dependencies"
+  #       run: bundle install
+
+  #     - name: "Install Rails Mini App Dependencies"
+  #       run: |
+  #         cd spec/apps/rails-mini
+  #         bundle install
+
+  #     - name: "Install svelte-mini App Dependencies"
+  #       run: |
+  #         cd spec/apps/svelte-mini
+  #         npm install
+
+  #     - name: "Start Rails app with Vernier (Retained Memory mode)"
+  #       run: cd spec/apps/rails-mini && vernier run --mode retained --output-dir ${PROFILE_OUTPUT_PATH} --hooks rails -- bundle exec ruby app.rb
+  #       background: true
+  #       healthCheck:
+  #         - "http://localhost:4000/health"
+
+  #     - name: "Start Svelte app"
+  #       run: cd spec/apps/svelte-mini && npm run dev
+  #       background: true
+  #       healthCheck:
+  #         - "http://localhost:4001/health"
+
+  #   command: "bundle exec rake"

@@ -1,0 +1,6 @@
+setup:
+  - name: "JavaScript CPU Profiling Benchmark"
+    path: benchmarks/simple-js-bench.js
+    steps: []
+    command: node --cpu-prof --cpu-prof-dir=${PROFILE_OUTPUT_PATH} benchmarks/simple-js-bench.js
+

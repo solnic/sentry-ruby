@@ -29,8 +29,11 @@ class RailsMiniApp < Rails::Application
   end
 
   initializer :configure_sentry do
+    # Allow disabling Sentry for benchmarking
+    next if ENV["SENTRY_ENABLED"] == "false"
+
     Sentry.init do |config|
-      config.dsn = ENV["SENTRY_DSN"]
+      config.dsn = ENV["SENTRY_DSN"] || "https://public@example.com/1"
       config.breadcrumbs_logger = [:active_support_logger, :http_logger, :redis_logger]
       config.traces_sample_rate = 1.0
       config.send_default_pii = true
@@ -54,6 +57,11 @@ class RailsMiniApp < Rails::Application
         action_controller: Sentry::Rails::LogSubscribers::ActionControllerSubscriber,
         active_job: Sentry::Rails::LogSubscribers::ActiveJobSubscriber
       }
+
+      # Control metrics feature for benchmarking
+      if ENV["SENTRY_METRICS_ENABLED"]
+        config.metrics.enabled = ENV["SENTRY_METRICS_ENABLED"] == "true"
+      end
     end
   end
 end

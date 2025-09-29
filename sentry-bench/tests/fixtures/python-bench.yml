@@ -1,0 +1,6 @@
+setup:
+  - name: "Python CPU Profiling Benchmark"
+    path: benchmarks/simple-python-bench.py
+    steps: []
+    command: python3 benchmarks/simple-python-bench.py
+

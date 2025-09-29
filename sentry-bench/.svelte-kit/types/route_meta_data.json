@@ -1,0 +1,26 @@
+{
+<<<<<<< HEAD
+	"/": [],
+<<<<<<< HEAD
+	"/api/function-details": [
+		"src/routes/api/function-details/+server.ts"
+	],
+	"/api/results": [
+		"src/routes/api/results/+server.js"
+	],
+	"/compare": [],
+	"/function-detail": [],
+	"/profile/[filename]": [
+		"src/routes/profile/[filename]/+server.js"
+	],
+=======
+	"/api/results": [
+		"src/web/routes/api/results/+server.js"
+	],
+	"/compare": [],
+>>>>>>> 7cc839b0 (WIP WIP WIP)
+	"/result/[id]": []
+=======
+	"/": []
+>>>>>>> 011f7fb0 (WIPPPPPPPPPPPPP)
+}

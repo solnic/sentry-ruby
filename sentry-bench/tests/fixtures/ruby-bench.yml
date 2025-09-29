@@ -1,0 +1,6 @@
+setup:
+  - name: "Ruby CPU Profiling Benchmark"
+    path: benchmarks/simple-ruby-bench.rb
+    steps: []
+    command: ruby benchmarks/simple-ruby-bench.rb
+

@@ -1,0 +1,27 @@
+repository: https://github.com/example/test-sdk.git
+
+sdk:
+  name: "test-sdk"
+  language: "typescript"
+
+setup:
+  - name: "Matrix Server Benchmark"
+    path: benchmarks/server-test.ts
+    
+    matrix:
+      server:
+        - node benchmarks/server.ts --port 3000
+        - node benchmarks/server.ts --port 3001
+    
+    steps:
+      - name: "Install dependencies"
+        run: npm install
+      
+      - name: "Start server"
+        run: ${server}
+        background: true
+        healthCheck:
+          - "http://localhost:3000/health"
+    
+    command: node ${path}
+

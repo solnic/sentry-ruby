@@ -1,0 +1,26 @@
+
+> sentry-bench@1.0.0 test:run
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/sentry/sentry-bench
+
+ ✓ tests/integration/config-validation.test.ts (18 tests) 40ms
+stdout | tests/integration/bench.test.ts > BenchCommand Integration Tests > Path Resolution > should resolve path with dual location - workspace first
+📍 Using workspace script: /workspace/sentry/sentry-bench/tests/tmp/test-workspace/benchmarks/test.ts
+
+stdout | tests/integration/bench.test.ts > BenchCommand Integration Tests > Path Resolution > should resolve path with dual location - SDK fallback
+📍 Using SDK repository script: /workspace/sentry/sentry-bench/tests/tmp/test-workspace/sdk/benchmarks/test.ts
+
+ ✓ tests/integration/bench.test.ts (20 tests) 26ms
+stdout | BenchCommand.handleExit (/workspace/sentry/sentry-bench/src/cli/commands/bench.ts:36:13)
+
+🛑 Received SIGTERM, cleaning up...
+
+ ✓ tests/integration/bench-execution.test.ts (12 tests) 440ms
+
+ Test Files  3 passed (3)
+      Tests  50 passed (50)
+   Start at  14:37:27
+   Duration  630ms (transform 163ms, setup 0ms, collect 286ms, tests 506ms, environment 0ms, prepare 110ms)
+

@@ -1,0 +1,14 @@
+repository: https://github.com/getsentry/sentry-ruby.git
+
+sdk:
+  name: "sentry-ruby"
+  language: "ruby"
+
+setup:
+  - path: test_gc_stats.rb
+    steps:
+      - name: "Install SDK Dependencies"
+        run: bundle install
+
+    command: "ruby {path}"
+
