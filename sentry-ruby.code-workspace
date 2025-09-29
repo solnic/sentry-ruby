@@ -1,6 +1,9 @@
 {
   "folders": [
     {
+      "path": "sentry-bench"
+    },
+    {
       "name": "root",
       "path": "."
     },
